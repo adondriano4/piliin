@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "IBM Plex Sans Variable", "IBM Plex Sans", ui-sans-system, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* card-pastels — off-white ground, one pink accent, made for SaaS */
+  --color-paper: #f7f7f5;
+  --color-surface: #ebebe8;
+  --color-card: #ffffff;
+  --color-ink: #111110;
+  --color-muted: #66665f;
+  --color-faint: #8f8f87;
+  --color-line: #deded7;
+  --color-accent: #d0106f;
+  --color-accent-strong: #ad0c5c;
+  --color-accent-hover: #ad0c5c;
+  --color-hover-line: #c9c9c1;
+  --color-accent-soft: #fbe7f1;
+  --color-good: #1f6b3a;
+  --color-warn-bg: #fdf3e3;
+  --color-warn-ink: #7a4d12;
+  --color-warn-line: #ecd9ae;
+
+  --radius-soft: 12px;
+  --shadow-card: 0 1px 2px rgb(17 17 16 / 0.05), 0 8px 24px -18px rgb(17 17 16 / 0.25);
+  --shadow-lift: 0 2px 4px rgb(17 17 16 / 0.06), 0 16px 32px -20px rgb(17 17 16 / 0.3);
+
+  --animate-enter: enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-spin-slow: spin 0.9s linear infinite;
+
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-paper: #121211;
+  --color-surface: #1e1e1b;
+  --color-card: #232320;
+  --color-ink: #f4f4ef;
+  --color-muted: #a6a69e;
+  --color-faint: #7e7e76;
+  --color-line: #33332e;
+  --color-accent: #d81b74;
+  --color-accent-strong: #ff8fbf;
+  --color-accent-hover: #b80d62;
+  --color-accent-soft: #331525;
+  --color-good: #7dc98f;
+  --color-warn-bg: #2b2110;
+  --color-warn-ink: #f0c987;
+  --color-warn-line: #59461d;
+  --color-hover-line: #4b4b44;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -18px rgb(0 0 0 / 0.8);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.45), 0 16px 32px -20px rgb(0 0 0 / 0.85);
+}
+
+html {
+  scroll-behavior: smooth;
+  max-width: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  transition: background-color 0.25s ease, color 0.25s ease;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* One 44px button system */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.btn-primary { background: var(--color-accent); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--color-accent-hover); transform: translateY(-1px); }
+.btn-ink { background: var(--color-ink); color: var(--color-paper); }
+.btn-ink:hover:not(:disabled) { transform: translateY(-1px); }
+.btn-secondary { background: var(--color-card); border-color: var(--color-line); color: var(--color-ink); }
+.btn-secondary:hover:not(:disabled) { border-color: var(--color-ink); transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--color-muted); }
+.btn-ghost:hover:not(:disabled) { color: var(--color-ink); background: var(--color-surface); }
+.btn-sm { min-height: 36px; padding: 0 12px; font-size: 13px; }
+
+.job-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.job-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--color-hover-line);
+}
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: left calc(100% - 1px);
+  transition: background-size 0.25s ease;
+}
+.link-underline:hover { background-size: 100% 1px; }
+
+input.chip-input::placeholder { color: var(--color-faint); }
+
+/* Wrong PIN code feedback on the sign-in boxes */
+@keyframes pin-shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+.pin-shake { animation: pin-shake 0.45s ease both; }
+
+/* Phones: 16px form text stops iOS Safari's focus auto-zoom; no grey tap flash */
+@media (max-width: 639px) {
+  input, select, textarea { font-size: 16px !important; }
+  .btn { max-width: 100%; min-width: 0; }
+}
+* { -webkit-tap-highlight-color: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
